@@ -1,0 +1,98 @@
+{
+    "source_dataset": "ferplus",
+    "target_dataset": "rafdb_basic",
+    "model": "mobilenet_v3_small",
+    "resolution": "224",
+    "checkpoint": "C:\\Users\\Daniel\\Desktop\\Compromisso\\Faculdade\\TCC\\fer_experiment\\results\\checkpoints\\ferplus\\mobilenet_v3_small_224_best.pth",
+    "device": "cpu",
+    "num_classes": 7,
+    "classes": [
+        "surprise",
+        "fear",
+        "disgust",
+        "happiness",
+        "sadness",
+        "anger",
+        "neutral"
+    ],
+    "total_samples": 3068,
+    "evaluated_samples": 3068,
+    "excluded_samples": 0,
+    "excluded_sample_ids": [],
+    "classification": {
+        "accuracy": 0.6685136897001304,
+        "precision_macro": 0.648332442237522,
+        "recall_macro": 0.4611257556183217,
+        "f1_macro": 0.4559130632044765,
+        "confusion_matrix": [
+            [
+                75,
+                4,
+                0,
+                47,
+                5,
+                18,
+                180
+            ],
+            [
+                11,
+                6,
+                0,
+                19,
+                5,
+                18,
+                15
+            ],
+            [
+                0,
+                0,
+                2,
+                25,
+                20,
+                28,
+                85
+            ],
+            [
+                1,
+                1,
+                1,
+                1009,
+                11,
+                9,
+                153
+            ],
+            [
+                1,
+                0,
+                1,
+                51,
+                220,
+                11,
+                194
+            ],
+            [
+                0,
+                0,
+                0,
+                22,
+                5,
+                108,
+                27
+            ],
+            [
+                1,
+                0,
+                0,
+                22,
+                21,
+                5,
+                631
+            ]
+        ]
+    },
+    "evaluation_config": {
+        "batch_size": 8,
+        "num_workers": 0,
+        "pin_memory": false
+    }
+}
