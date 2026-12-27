@@ -96,10 +96,10 @@ Instale as dependências especificadas em `requirements.txt`:
 python -m pip install -r requirements.txt
 ```
 
-Execute a aplicação a partir da raiz do projeto:
+Execute a aplicação dentro da pasta `spacescream\` do projeto:
 
 ```bash
-python spacescrean.main.py
+python main.py
 ```
 
 ## Arquitetura
