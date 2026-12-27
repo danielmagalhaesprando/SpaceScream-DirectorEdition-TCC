@@ -99,7 +99,7 @@ python -m pip install -r requirements.txt
 Execute a aplicação a partir da raiz do projeto:
 
 ```bash
-python main.py
+python spacescrean.main.py
 ```
 
 ## Arquitetura
