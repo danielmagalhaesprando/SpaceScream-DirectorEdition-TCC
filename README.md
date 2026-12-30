@@ -1,138 +1,150 @@
-<h1 align="center"> SpaceScream </h1>
+<h1 align="center"> SpaceScream - Director Edition </h1>
 
-Protótipo de jogo *twin-stick shooter* integrado a um * **AI Director** *  para adaptação dinâmica em tempo real.
+Sistema integrado de jogo digital *twin-stick shooter* com um *AI Director System* para adaptação dinâmica da experiência, baseado sobre uma arquitetura de Computação Afetiva com Reconhecimento de Expressões Faciais (*Facial Expression Recognition* — *FER*).
 
-Projeto acadêmico desenvolvido como Trabalho de Conclusão de Curso em Engenharia de Computação na UTFPR.
+Projeto acadêmico desenvolvido como Trabalho de Conclusão de Curso em Engenharia de Computação na Universidade Tecnológica Federal do Paraná (UTFPR).
 
 <br>
 
 ## Sobre o projeto
 
-O SpaceScream é um jogo de ação do gênero *twin-stick shooter*, no qual o jogador se movimenta por uma arena bidimensional aberta enquanto enfrenta grupos de inimigos que o perseguem.
+O SpaceScream — Director Edition é um projeto que investiga a integração entre jogos digitais, Inteligência Artificial e Computação Afetiva, tendo como aplicação um jogo de ação do gênero *twin-stick shooter*.
 
-A jogabilidade combina movimentação, posicionamento e combate em tempo real. Os inimigos são organizados em grupos e formações distintas, enquanto
-a partida é estruturada em *waves*.
+O jogador se movimenta por uma arena bidimensional enquanto enfrenta grupos de inimigos organizados em diferentes formações e *waves*. Sobre essa estrutura, o projeto incorpora um *AI Director*, responsável por analisar o contexto da partida e produzir intervenções adaptativas durante a execução do jogo.
 
-Sobre essa base, o projeto incorpora um **AI Director**, responsável por observar o estado da partida e do jogador e produzir intervenções adaptativas durante a execução.
+Além da adaptação baseada no contexto da partida, o projeto investiga a utilização de informações afetivas do jogador como uma dimensão complementar para a tomada de decisão do *AI Director*. Para isso, é desenvolvido um pipeline de reconhecimento de expressões faciais, responsável por obter informações a partir de imagens capturadas pela câmera do jogador.
+
+A arquitetura contempla também um *EmotionSystem*, destinado à interpretação temporal das informações provenientes do reconhecimento facial e à representação estruturada do estado afetivo do jogador.
+
+O desenvolvimento está organizado em duas frentes complementares:
+
+- *SpaceScream*: aplicação integrada que reúne o jogo, o *AI Director* e os componentes de reconhecimento e processamento de informações afetivas
+- *FER Experiment*: ambiente experimental independente utilizado para desenvolver, treinar, comparar e avaliar modelos de reconhecimento de expressões faciais
+
+Os experimentos realizados nessa segunda frente subsidiam a seleção e a utilização de modelos na aplicação integrada.
 
 ## Principais características
 
-- *Twin-stick shooter* com movimentação e direção de ataque independentes
+- Jogo de ação do gênero *twin-stick shooter*
 - Arena bidimensional aberta
-- Sistema de armas e ataques
-- Combate contra inimigos que perseguem o jogador
-- Organização dos inimigos em grupos e formações
-- Sistema de *waves* e períodos de *wave rest*
-- Sistema de *health drops* para recuperação de vida
-- AI Director para adaptação dinâmica em tempo real
-- Representação estruturada do estado da partida e do jogador
-- Sistema de intervenções aplicadas à *wave* atual e à próxima *wave*
-- Instrumentação e depuração do AI Director
-- Decisões lógicas do jogo e do AI Director sem uso de aleatoriedade
+- Movimentação e direção de ataque independentes
+- Sistema de armas, ataques e inimigos
+- Organização dos inimigos em grupos, formações e *waves*
+- Sistema de recuperação de vida por health drops
+- AI Director para adaptação dinâmica da experiência de jogo
+- Representação estruturada do contexto da partida
+- Pipeline de reconhecimento de expressões faciais baseado em visão computacional e redes neurais convolucionais
+- Estimativa de *Action Units* (*AUs*) a partir de características faciais
+- Investigação da integração entre informações afetivas e tomada de decisão adaptativa
+- Ambiente experimental para treinamento e avaliação de modelos *FER*
+- Instrumentação e depuração do *AI Director*
 
 ## Demonstração
 
 ![Gameplay](screenshots/gameplay-prototipo.png)
 
-## Estado atual
+## Estado atual do desenvolvimento
 
 ### Implementado:
 
-- Jogo base funcional
-- Controle e movimentação do jogador
-- Mira e disparo por mouse
-- Inimigos e sistema de perseguição
-- Grupos e formações de *spawn*
-- Organização das *waves*
-- Sistema de *health drops*
+- Jogo base funcional, com movimentação, combate, armas e sistema de *waves*
+- Inimigos, sistema de *spawn scheduling*, formações diferentes e *health drops*
 - Estados de menu, partida, pausa, *wave rest* e *game over*
-- AI Director
-- Representação estruturada do contexto da partida para o AI Director
-- Sistema de adaptações e aplicação das intervenções ao jogo
-- Instrumentação e depuração do AI Director
+- *AI Director* e representação estruturada do contexto da partida
+- Sistema de adaptações e aplicação de intervenções ao jogo
+- Instrumentação e depuração do *AI Director*
+- Componentes fundamentais do pipeline *FER*:
+    - Captura de imagens pela câmera do jogador utilizando *OpenCV*
+    - Detecção facial utilizando *MediaPipe Face Landmarker*
+    - Rastreamento facial da *bounding box*
+    - Pré-processamento de regiões faciais
+    - Inferência de emoções utilizando a *CNN* treinada
+    - Estimativa de *Action Units* (*AUs*) a partir dos *blendshapes*
 
 ### Em desenvolvimento:
 
-- EmotionSystem
-- Reconhecimento de expressões faciais por meio de FER
-- Integração entre FER, EmotionSystem, AI Director e Game
+- *EmotionSystem* para interpretação temporal de informações afetivas
+- Integração do *FER* ao ciclo de execução do jogo
+- Integração entre *FER*, *EmotionSystem*, *AI Director* e *Game*
 - Sistema de progressão baseado em seleção de habilidades durante o *wave rest*
+- Avaliação experimental da adaptação baseada em informações afetivas
 
-## Controles
+## Arquitetura do projeto
 
-| Entrada | Ação |
-|---|---|
-| **W** | Movimentar para cima |
-| **A** | Movimentar para a esquerda |
-| **S** | Movimentar para baixo |
-| **D** | Movimentar para a direita |
-| **Mouse** | Direcionar o ataque |
-| **Botão esquerdo do mouse** | Atacar |
-| **Mouse / Enter / Espaço** | Confirmar ações de menu |
-| **Esc** | Pausar a partida |
-| **F3** | Alternar o modo de depuração |
+O projeto está  está organizado em duas partes principais: a aplicação integrada, localizada em `spacescream/`, e o ambiente experimental de reconhecimento de expressões faciais, localizado em `fer_experiment/`.
 
-## Tecnologias
+```text
+SpaceScream-DirectorEdition-TCC/
+│
+├── spacescream/
+│   ├── AI_DIRECTOR/
+│   ├── EMOTION_SYSTEM/
+│   ├── FER/
+│   ├── GAME/
+│   ├── main.py
+│   ├── icon.png
+│   ├── requirements.txt
+│   └── README.md
+│
+├── fer_experiment/
+│   ├── datasets/
+│   ├── results/
+│   ├── src/
+│   ├── main.py
+│   ├── main_cross_dataset.py
+│   ├── requirements.txt
+│   └── README.md
+│
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
-- Python
-- Pygame Community Edition
+A estrutura apresentada é resumida e destaca os principais diretórios e arquivos do projeto.
+
+## Aplicação SpaceScream
+
+O diretório `spacescream/` contém a implementação do jogo e dos componentes que compõem o sistema integrado.
+
+Inclui a lógica de jogabilidade, o *AI Director* e o pipeline *FER* em tempo real, além da estrutura destinada ao *EmotionSystem*.
+
+Para informações sobre a arquitetura interna, dependências, instalação, execução e obtenção dos recursos externos necessários, consulte: [`spacescream\README.md`](spacescream/README.md)
+
+## Experimentos de reconhecimento de expressões faciais
+
+O diretório `fer_experiment/` contém o ambiente experimental utilizado no desenvolvimento e na avaliação dos modelos de reconhecimento de expressões faciais.
+
+Essa frente contempla:
+
+- Implementações e carregamento dos datasets
+- Arquiteturas de redes neurais convolucionais
+- Configurações e rotinas de treinamento
+- Avaliação de classificação
+- Análise de desempenho computacional
+- Experimentos de generalização *cross-dataset*
+- Comparação entre arquiteturas e configurações experimentais
+
+Os resultados dessa investigação subsidiam a seleção dos modelos utilizados na aplicação *SpaceScream*.
+
+Para informações sobre a metodologia, os datasets, as configurações experimentais, a execução e os resultados, consulte: [`fer_experiment\README.md`](fer_experiment/README.md)
 
 ## Dependências
 
-A execução do protótipo atual requer:
+As dependências do sistema de jogo estão especificadas em [`spacescream\requirements.txt`](spacescream/requirements.txt).
 
-- Python 3.14.7 (64 bits)
-- Pygame CE 2.5.8
+O pipeline de treinamento FER possui dependências próprias, especificadas separadamente em [`fer_experiment\requirements.txt`](fer_experiment/requirements.txt).
 
-As dependências Python estão especificadas em [`requirements.txt`](requirements.txt).
+Consulte os respectivos READMEs para obter instruções de instalação e execução.
 
-> **Observação:** os componentes FER e EmotionSystem ainda estão em desenvolvimento. As dependências necessárias para o reconhecimento de expressões faciais serão incorporadas ao projeto quando essa integração for implementada.
+## Recursos externos e reprodutibilidade
 
-## Execução
+O projeto utiliza bibliotecas, modelos pré-treinados, datasets e outros recursos externos, que podem possuir condições próprias de acesso, uso e redistribuição.
 
-Instale as dependências especificadas em `requirements.txt`:
+Arquivos de dados e artefatos de treinamento que não podem ser redistribuídos, incluindo datasets e checkpoints de modelos, não são disponibilizados diretamente neste repositório.
 
-```bash
-python -m pip install -r requirements.txt
-```
+As instruções para obtenção desses recursos, suas respectivas referências, licenças e condições de uso estão documentadas nos READMEs das partes correspondentes do projeto.
 
-Execute a aplicação a partir da raiz do projeto:
-
-```bash
-python main.py
-```
-
-## Arquitetura
-
-O projeto foi desenvolvido iterativamente, e organizado de forma modular, separando as responsabilidades relacionadas à execução do jogo, à adaptação dinâmica e à detecção e inferência emocional.
-
-O arquivo `main.py` constitui o ponto de entrada da aplicação e coordena a execução e a comunicação entre os principais componentes. O diretório `GAME` concentra a implementação da jogabilidade, enquanto `AI_DIRECTOR` contém o mecanismo de tomada de decisão adaptativa.
-
-> **Observação:** os diretórios `EMOTION_SYSTEM` e `FER` estão reservados aos componentes responsáveis pelo processamento emocional e pelo reconhecimento de expressões faciais.
-
-```text
-SpaceScream/
-├── AI_DIRECTOR/
-│   └── ai_director.py
-├── EMOTION_SYSTEM/
-├── FER/
-├── GAME/
-│   ├── attack.py
-│   ├── drop.py
-│   ├── enemy.py
-│   ├── game.py
-│   ├── particle.py
-│   ├── player.py
-│   ├── spawn.py
-│   ├── wave.py
-│   └── weapon.py
-├── icon.png
-├── main.py
-├── requirements.txt
-├── README.md
-├── LICENSE
-└── .gitignore
-```
+O código-fonte, as configurações experimentais e os resultados que podem ser compartilhados são mantidos no repositório para favorecer a transparência e a reprodutibilidade dos procedimentos desenvolvidos.
 
 ## Relação com o projeto original
 
@@ -145,3 +157,5 @@ A implementação presente neste repositório possui código, organização estr
 ## Licença
 
 Este projeto está licenciado sob a **MIT License**. Consulte o arquivo [`LICENSE`](LICENSE) para obter os termos completos da licença.
+
+Os componentes, modelos e recursos de terceiros utilizados pelo projeto podem possuir licenças próprias, que devem ser observadas independentemente da licença principal do repositório.

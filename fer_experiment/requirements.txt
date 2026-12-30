@@ -1,0 +1,12 @@
+# PyTorch
+torch==2.15.0
+# Torchvision
+torchvision==0.29.2
+# Scikit-Learn
+scikit-learn==1.9.1
+# NumPy
+numpy==2.5.4
+# Pillow
+Pillow==13.0.0
+# Thop
+thop==0.1.1-2209072238

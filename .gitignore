@@ -1,13 +1,15 @@
 # Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-.venv/
-venv/
+*.py[cod]
+*$py.class
 *.egg-info/
 dist/
 build/
+
+# Virtual environments
+.venv/
+venv/
+env/
 
 # IDE
 .vscode/
@@ -20,6 +22,36 @@ build/
 Thumbs.db
 *.tmp
 
-# Project
+# Python tools
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# FER - model checkpoints
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# MediaPipe model
+spacescream/FER/assets/face_landmarker.task
+
+# FER checkpoints
+spacescream/FER/checkpoints/
+
+# FER experiment - datasets
+fer_experiment/datasets/
+
+# FER experiment - checkpoints
+fer_experiment/results/checkpoints/
+
+# FER experiment temporary outputs
+fer_experiment/runs/
+fer_experiment/wandb/
+
+# Logs
+*.log
 fer_error.txt
 fer_test.txt
